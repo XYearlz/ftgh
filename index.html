@@ -41,6 +41,7 @@ function appendMessage(m){const d=document.createElement("div");d.className="msg
 function setStatus(s){$("status").textContent=s}
 function snapshotPlayers(){return [...players.entries()].map(([id,p])=>({id,name:p.name,leader:id===logicalLeader}))}
 function updateLobby(){
+ show("start",isHost);
  $("count").textContent=players.size;
  $("players").replaceChildren();
  for(const [id,p] of players){
@@ -64,7 +65,7 @@ function setupHost(){
  peer=new Peer(roomCode);
  peer.on("open",id=>{
   players.set(id,{name:myName});logicalLeader=id;joined=true;
-  show("menu",false);show("lobby",true);$("code").textContent=roomCode;
+  show("menu",false);show("lobby",true);show("start",true);$("code").textContent=roomCode;
   setStatus("Sala creada. Esperando a tus amigos…");updateLobby();logSystem(myName+" ha creado la sala");
  });
  peer.on("connection",conn=>{
